@@ -1,5 +1,5 @@
-[submodule "libs/firstparty/audio_engine"]
-	path = libs/firstparty/audio_engine
+[submodule "libs/firstparty/src_AudioEngine"]
+	path = libs/firstparty/src_AudioEngine
 	url = https://github.com/minervarr/src_AudioEngine.git
 [submodule "libs/thirdparty/flac"]
 	path = libs/thirdparty/flac
