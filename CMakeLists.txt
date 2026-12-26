@@ -46,9 +46,16 @@ target_include_directories(procamera PUBLIC
     "${PROCAMERA_ROOT}/src/isp")
 
 # Headers of the libraries the code includes. A missing checkout (submodule not initialised, or the
-# canvas engine mid-refactor) is skipped so the project still configures.
+# canvas engine) is skipped so the project still configures. The canvas repository is flat: its module
+# folders are the include roots. The Android glue headers (android_platform.hh, jni_util.hh...) belong to the
+# platform repository: it is the parent of this submodule, or the sibling src_android_ProCamera.
 set(_pc_optional_includes
-    "${CANVAS_DIR}/core" "${CANVAS_DIR}/platform/android" "${APP_SHELL_DIR}" "${APP_SHELL_DIR}/os"
+    "${CANVAS_DIR}/base" "${CANVAS_DIR}/color" "${CANVAS_DIR}/geom" "${CANVAS_DIR}/paint"
+    "${CANVAS_DIR}/input" "${CANVAS_DIR}/layout" "${CANVAS_DIR}/draw" "${CANVAS_DIR}/gpu"
+    "${CANVAS_DIR}/text" "${CANVAS_DIR}/ui" "${CANVAS_DIR}/first_party/img_decode_kit"
+    "${FONT_ENGINE_DIR}/include" "${FONT_ENGINE_DIR}"
+    "${APP_SHELL_DIR}" "${APP_SHELL_DIR}/os"
+    "${PROCAMERA_ROOT}/../glue/android" "${SIBLING_ROOT}/src_android_ProCamera/glue/android"
     "${AUDIO_DIR}/backends/usb" "${AUDIO_DIR}/include" "${AUDIO_DIR}/third_party"
     "${LIBUSB_DIR}" "${LIBUSB_DIR}/libusb"
     "${THIRDPARTY_DIR}/kiss_fft" "${THIRDPARTY_DIR}/onnxruntime/include"
