@@ -15,9 +15,9 @@ get_filename_component(PROCAMERA_ROOT "${CMAKE_CURRENT_SOURCE_DIR}" ABSOLUTE)
 get_filename_component(SIBLING_ROOT "${PROCAMERA_ROOT}/.." ABSOLUTE)
 
 # Shared engines are sibling repositories (override with -D). Only their headers are needed here.
-set(VK_CANVAS_DIR   "${SIBLING_ROOT}/src_VkCanvasLbLaw"    CACHE PATH "src_VkCanvasLbLaw checkout (shared)")
+set(VK_CANVAS_DIR   "${SIBLING_ROOT}/src_VulkanCanvas"    CACHE PATH "src_VulkanCanvas checkout (shared)")
 set(FONT_ENGINE_DIR "${SIBLING_ROOT}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine checkout (shared)")
-set(VKC_DIR         "${SIBLING_ROOT}/src_VkCompute"        CACHE PATH "src_VkCompute checkout (shared, optional)")
+set(VKC_DIR         "${SIBLING_ROOT}/src_VulkanCompute"        CACHE PATH "src_VulkanCompute checkout (shared, optional)")
 set(CANVAS_DIR      "${VK_CANVAS_DIR}")
 set(APP_SHELL_DIR   "${VK_CANVAS_DIR}/app_shell")
 
