@@ -5,23 +5,17 @@
 \title{ProCamera --- ESSENCE of \code{src\_ProCamera}}\author{}\date{2026-12-26}
 \begin{document}\maketitle
 \section*{What the essential code is}
-ProCamera (formerly \emph{camera without blood}) is a professional camera recorder that bypasses the high level Android frameworks to capture the best video and audio the hardware allows. All logic is C++17: Camera2 NDK capture (\code{src/camera}), a Vulkan compute RAW ISP (\code{src/isp}: demosaic, white balance, CCM, PQ ST~2084, chroma denoise), HEVC Main10 bitstream and MKV muxer (\code{src/muxer}), audio capture from a USB DAC or the built in microphone plus offline DeepFilterNet denoise (\code{src/audio}), the recorder that orchestrates them (\code{src/recorder}), the Vulkan user interface (\code{src/ui}, drawn with the VulkanCanvas engine, so it is the same on any phone or tablet), the JNI bridge (\code{src/jni}) and the application life cycle (\code{src/app.cc}, \code{src/main.cc}). \code{assets/} holds the neural models, the font and (generated, git ignored) the SPIR-V shaders. \code{libs/thirdparty} keeps the vendored KissFFT, SoX resampler and the ONNX Runtime headers.
+The part of ProCamera that does not depend on an operating system: DNG writing (\code{src/camera/dng\_writer}), HDR merge and frame alignment, still images, the frame store, the HEVC bitstream and MKV muxer (\code{src/muxer}), the Vulkan user interface (\code{src/ui}, drawn with VulkanCanvas) and the logger. It builds the object library \code{procamera}.
 
-The code is Android oriented today (Camera2 NDK, AAudio, MediaCodec, \code{android\_native\_app\_glue}); a desktop port would need a different capture back end, not a different UI.
+\section*{Seams a platform implements}
+\code{platform\_log()} (\code{src/logger.hh}); filling \code{ui::UI::Status} and calling \code{UI::update}; feeding frames and HEVC packets.
 
 \section*{What is deliberately not inside}
-Gradle, the Java classes (\code{CameraActivity}, \code{HdrCameraSession}, \code{RecordingService}, \code{CameraLauncher}), the Android manifest, ProGuard rules, the \code{engine-audio} Gradle wrapper, the NDK/CMake assembly of \code{libcamera\_recorder.so} (third-party builds, libusb for Android, slangc shader compilation), the demo application, the build scripts (ONNX Runtime from source, screenshots) and every document. They are per platform or developer tooling: Android parts in \code{src\_android\_ProCamera}, the rest in \code{test\_ProCamera} and \code{doc\_ProCamera}.
+Everything bound to Android, which is in \code{src\_android\_ProCamera/native}: entry point and life cycle, Camera2 capture, audio capture and DeepFilterNet denoise, the recorder (MediaCodec), the Vulkan RAW pipeline and AI denoiser (\code{AHardwareBuffer}, \code{AAssetManager}), JNI bridge and permissions. Also there: Gradle, Java, manifest, shaders, and the libraries only they use (AudioEngine, ncnn, rnnoise, FLAC, KissFFT, SoX resampler, ONNX Runtime). Developer tooling is in \code{test\_ProCamera}, documents in \code{doc\_ProCamera}.
 
-\section*{What each platform repo must provide}
-\code{src\_android\_ProCamera} (exists): the Gradle build (\code{:camera} library producing the \code{.aar}), the Java layer reached by JNI, \code{AndroidManifest.xml}, the \code{CMakeLists.txt} that does \code{add\_subdirectory(src\_ProCamera)}, builds the third-party libraries, links them to the \code{procamera} object library and produces \code{libcamera\_recorder.so} together with the VulkanCanvas Android platform files and \code{android\_native\_app\_glue}, shader compilation, and signing/packaging. A Windows or Linux repo would have to provide its own entry point, a capture back end and the same assembly.
-
-\section*{Bundled libraries (submodules)}
-\begin{itemize}[nosep]
-\item \code{libs/firstparty/src\_AudioEngine}: the USB audio back end (\code{backends/usb/usb\_audio.cpp}) and its libusb.
-\item \code{libs/thirdparty/flac}, \code{libebml}, \code{libmatroska}, \code{ncnn}, \code{rnnoise}: FLAC encoding, MKV muxing, AI denoise. Vendored copies (not submodules): \code{kiss\_fft}, \code{soxr}, ONNX Runtime headers.
-\end{itemize}
-Not bundled but located as siblings (override with \code{-DVK\_CANVAS\_DIR}, \code{-DFONT\_ENGINE\_DIR}, \code{-DVKC\_DIR}): \code{src\_VulkanCanvas}, \code{src\_VulkanFontEngine}, \code{src\_VulkanCompute}.
+\section*{Bundled libraries}
+\code{libs/thirdparty/libebml} and \code{libmatroska}: the MKV muxer. Located as siblings: \code{src\_VulkanCanvas}, \code{src\_VulkanFontEngine}, \code{src\_VulkanCompute}.
 
 \section*{How to embed}
-Configure standalone with \code{cmake -S src\_ProCamera -B build}: it creates the object library \code{procamera} with sources and include paths and nothing else. A consumer adds the directory with \code{add\_subdirectory}, links the third-party targets it built to \code{procamera}, and links \code{procamera} into its shared library. The reference consumer is \code{src\_android\_ProCamera}.
+\code{add\_subdirectory(src\_ProCamera)}, build libebml, libmatroska and VulkanCanvas, link them to \code{procamera}, implement \code{platform\_log()}. Reference: \code{src\_android\_ProCamera}.
 \end{document}

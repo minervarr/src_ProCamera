@@ -27,15 +27,12 @@ ui::UI::Action UI::on_touch(float x, float y) {
     return ui::UI::Action::NONE;
 }
 
-void UI::update(rec::Recorder& recorder, int device_orientation) {
+void UI::update(const Status& status, int device_orientation) {
     if (mode_ == Mode::PHOTO) {
         draw_photo_mode(device_orientation);
     } else {
-        rec::State st  = recorder.state();
-        bool recording = (st == rec::State::SAVING);
-        bool finalizing = (st == rec::State::FINALIZING);
-        draw_video_mode(device_orientation, recording, recorder.duration_ms(),
-                        finalizing, recorder.finalize_percent());
+        draw_video_mode(device_orientation, status.recording, status.duration_ms,
+                        status.finalizing, status.finalize_percent);
     }
 }
 

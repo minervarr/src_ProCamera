@@ -22,19 +22,13 @@ set(CANVAS_DIR      "${VK_CANVAS_DIR}")
 set(APP_SHELL_DIR   "${VK_CANVAS_DIR}/app_shell")
 
 set(LIBS_DIR       "${PROCAMERA_ROOT}/libs")
-set(AUDIO_DIR      "${LIBS_DIR}/firstparty/src_AudioEngine")
 set(THIRDPARTY_DIR "${LIBS_DIR}/thirdparty")
-set(LIBUSB_DIR     "${AUDIO_DIR}/third_party/libusb")
 
 set(PROCAMERA_SOURCES
-    src/main.cc src/app.cc src/logger.cc src/archive.cc
-    src/camera/camera.cc src/camera/dng_writer.cc src/camera/dng_meta_source.cc
-    src/camera/still_writer.cc src/camera/hdr_merge.cc src/camera/mtb_align.cc
-    src/isp/ai_denoiser.cc src/isp/frame_store.cc src/isp/raw_video_pipeline.cc src/isp/compute_context.cc
-    src/jni/jni_camera.cc
-    src/audio/audio_capture.cc src/audio/df_net.cc
+    src/logger.cc
+    src/camera/dng_writer.cc src/camera/still_writer.cc src/camera/hdr_merge.cc src/camera/mtb_align.cc
+    src/isp/frame_store.cc
     src/muxer/muxer.cc src/muxer/hevc_bitstream.cc
-    src/recorder/recorder.cc
     src/ui/ui.cc)
 list(TRANSFORM PROCAMERA_SOURCES PREPEND "${PROCAMERA_ROOT}/")
 
@@ -54,19 +48,10 @@ set(_pc_optional_includes
     "${CANVAS_DIR}/input" "${CANVAS_DIR}/layout" "${CANVAS_DIR}/draw" "${CANVAS_DIR}/gpu"
     "${CANVAS_DIR}/text" "${CANVAS_DIR}/ui" "${CANVAS_DIR}/first_party/img_decode_kit"
     "${FONT_ENGINE_DIR}/include" "${FONT_ENGINE_DIR}"
-    "${APP_SHELL_DIR}" "${APP_SHELL_DIR}/os"
-    "${PROCAMERA_ROOT}/../glue/android" "${SIBLING_ROOT}/src_android_ProCamera/glue/android"
-    "${AUDIO_DIR}/backends/usb" "${AUDIO_DIR}/include" "${AUDIO_DIR}/third_party"
-    "${LIBUSB_DIR}" "${LIBUSB_DIR}/libusb"
-    "${THIRDPARTY_DIR}/kiss_fft" "${THIRDPARTY_DIR}/onnxruntime/include"
-    "${THIRDPARTY_DIR}/libebml" "${THIRDPARTY_DIR}/libmatroska"
-    "${THIRDPARTY_DIR}/flac/include" "${THIRDPARTY_DIR}/ncnn/src")
+    "${THIRDPARTY_DIR}/libebml" "${THIRDPARTY_DIR}/libmatroska")
 foreach(_d IN LISTS _pc_optional_includes)
     if(EXISTS "${_d}")
         target_include_directories(procamera PUBLIC "${_d}")
     endif()
 endforeach()
-if(DEFINED ENV{ANDROID_NDK_HOME} AND EXISTS "$ENV{ANDROID_NDK_HOME}/sources/android/native_app_glue")
-    target_include_directories(procamera PUBLIC "$ENV{ANDROID_NDK_HOME}/sources/android/native_app_glue")
-endif()
 target_compile_options(procamera PRIVATE -O2)

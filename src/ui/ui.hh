@@ -2,7 +2,7 @@
 
 #include "canvas.hh"
 #include "text_compat.hh"
-#include "../recorder/recorder.hh"
+#include <cstdint>
 
 namespace ui {
 
@@ -15,7 +15,13 @@ public:
     // device_orientation is the physical orientation in degrees (0/90/180/270);
     // the whole overlay is rotated by it so labels/icons stay upright to the user
     // while the camera preview underneath stays fixed.
-    void update(rec::Recorder& recorder, int device_orientation);
+    struct Status {
+        bool recording = false;
+        bool finalizing = false;
+        int64_t duration_ms = 0;
+        int finalize_percent = 0;
+    };
+    void update(const Status& status, int device_orientation);
     enum class Action { NONE, TOGGLE_MODE, SHUTTER, CYCLE_PHOTO_MODE };
     Action on_touch(float x, float y);
     bool is_video_mode() const { return mode_ == Mode::VIDEO; }

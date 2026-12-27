@@ -1,18 +1,6 @@
-[submodule "libs/firstparty/src_AudioEngine"]
-	path = libs/firstparty/src_AudioEngine
-	url = https://github.com/minervarr/src_AudioEngine.git
-[submodule "libs/thirdparty/flac"]
-	path = libs/thirdparty/flac
-	url = https://github.com/xiph/flac
 [submodule "libs/thirdparty/libebml"]
 	path = libs/thirdparty/libebml
 	url = https://github.com/Matroska-Org/libebml
 [submodule "libs/thirdparty/libmatroska"]
 	path = libs/thirdparty/libmatroska
 	url = https://github.com/Matroska-Org/libmatroska
-[submodule "libs/thirdparty/ncnn"]
-	path = libs/thirdparty/ncnn
-	url = https://github.com/Tencent/ncnn.git
-[submodule "libs/thirdparty/rnnoise"]
-	path = libs/thirdparty/rnnoise
-	url = https://github.com/xiph/rnnoise.git
